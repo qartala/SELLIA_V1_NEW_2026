@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "node16",
+    "outDir": "dist-server",
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "strict": false,
+    "noEmit": false,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false
+  },
+  "include": ["server/**/*"],
+  "exclude": ["node_modules", "dist", "dist-server", "src"]
+}

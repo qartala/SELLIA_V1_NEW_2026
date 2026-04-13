@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: sellia-app
+    restart: always
+    ports:
+      - "3001:3001"
+    volumes:
+      - sellia-data:/app/data
+      - sellia-uploads:/app/uploads
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_PATH=/app/data/sellia.db
+      - TZ=America/Santiago
+
+volumes:
+  sellia-data:
+    name: sellia_sellia-data
+  sellia-uploads:
+    name: sellia_sellia-uploads

@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  .dark {
+    --color-slate-950: #160431;
+    --color-slate-900: #1a0538;
+    --color-slate-800: #2d0e5a;
+    --color-slate-700: #3b1573;
+    --color-slate-600: #4c1d95;
+    --color-slate-500: #6b4c9a;
+    --color-slate-400: #9370cb;
+  }
+}
+
+@layer utilities {
+  .markdown-body {
+    @apply text-slate-700 text-sm leading-relaxed;
+  }
+  .markdown-body p {
+    @apply mb-3;
+  }
+  .markdown-body ul {
+    @apply list-disc pl-5 mb-3 space-y-1;
+  }
+  .markdown-body ol {
+    @apply list-decimal pl-5 mb-3 space-y-1;
+  }
+  .markdown-body strong {
+    @apply font-semibold text-slate-900;
+  }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    @apply font-bold text-slate-900 mt-4 mb-2;
+  }
+}
+
+html {
+  font-size: 100%; /* 16px base — tamaño estándar profesional */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.admin-bg-light,
+.admin-bg-dark {
+  background: linear-gradient(160deg, #160335 0%, #0d0122 40%, #1e0750 70%, #110230 100%);
+  background-attachment: fixed;
+}
+
+/* Force readable white text for dim color classes inside admin panel */
+.admin-bg-light .text-zinc-400, .admin-bg-dark .text-zinc-400,
+.admin-bg-light .text-zinc-500, .admin-bg-dark .text-zinc-500,
+.admin-bg-light .text-zinc-600, .admin-bg-dark .text-zinc-600,
+.admin-bg-light .text-zinc-700, .admin-bg-dark .text-zinc-700,
+.admin-bg-light .text-slate-400, .admin-bg-dark .text-slate-400,
+.admin-bg-light .text-slate-500, .admin-bg-dark .text-slate-500,
+.admin-bg-light .text-slate-600, .admin-bg-dark .text-slate-600,
+.admin-bg-light .text-gray-400, .admin-bg-dark .text-gray-400,
+.admin-bg-light .text-gray-500, .admin-bg-dark .text-gray-500,
+.admin-bg-light .text-gray-600, .admin-bg-dark .text-gray-600,
+.admin-bg-light .text-gray-700, .admin-bg-dark .text-gray-700,
+.admin-bg-light .text-gray-900, .admin-bg-dark .text-gray-900 {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Native select dropdowns always dark inside admin panel */
+.admin-bg-light select,
+.admin-bg-dark select {
+  color-scheme: dark;
+}
+.admin-bg-light option,
+.admin-bg-dark option {
+  background-color: #1e0750;
+  color: #f0e6ff;
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
